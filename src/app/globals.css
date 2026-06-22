@@ -58,8 +58,8 @@
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
 
   /* Layout */
-  --width-column: 420px;
-  --width-column-min: 360px;
+  --width-column: clamp(360px, 22vw, 460px);
+  --width-column-min: 320px;
   --height-nav: 60px;
 
   /* Animations */
@@ -1429,25 +1429,58 @@ body {
 }
 
 /* ========================================
-   RESPONSIVE COLUMN SIZING
+   RESPONSIVE COLUMN SIZING & STACKED LAYOUT
    ======================================== */
-@media (max-width: 600px) {
+@media (max-width: 1023px) {
+  html, body, #root {
+    overflow-y: auto !important;
+    height: auto !important;
+  }
+
+  .portfolio-wrapper {
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  main {
+    flex-direction: column !important;
+    height: auto !important;
+    overflow-x: visible !important;
+    overflow-y: visible !important;
+    scroll-snap-type: none !important;
+    padding-left: var(--spacing-layout-x) !important;
+    padding-right: var(--spacing-layout-x) !important;
+    padding-bottom: var(--spacing-layout-bottom) !important;
+    gap: 32px !important;
+  }
+
+  .dash-column {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+  }
+
+  .dash-card {
+    flex: none !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .flex-1.overflow-y-auto {
+    overflow-y: visible !important;
+    height: auto !important;
+  }
+
   :root {
-    --spacing-layout-x: 12px;
-    --spacing-layout-bottom: 20px;
-    --spacing-col-gap: 12px;
-    --width-column: calc(100vw - 24px);
-    --width-column-min: calc(100vw - 24px);
+    --spacing-layout-x: 16px;
+    --spacing-layout-bottom: 40px;
   }
 }
 
-@media (min-width: 601px) and (max-width: 900px) {
+@media (max-width: 600px) {
   :root {
-    --width-column: 380px;
-    --width-column-min: 340px;
-    --spacing-layout-x: 24px;
-    --spacing-layout-bottom: 24px;
-    --spacing-col-gap: 20px;
+    --spacing-layout-x: 12px;
+    --spacing-layout-bottom: 32px;
   }
 }
 
@@ -3972,18 +4005,18 @@ body {
 
 /* Avatar with gradient ring */
 .contact-card__avatar-ring {
-  width: 56px;
-  height: 56px;
-  border-radius: 14px;
-  padding: 2px;
-  background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899);
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  overflow: hidden;
   flex-shrink: 0;
+  border: 1px solid var(--color-border);
 }
 
 .contact-card__avatar {
   width: 100%;
   height: 100%;
-  border-radius: 12px;
+  border-radius: 50%;
   object-fit: cover;
   object-position: center 60%;
   display: block;

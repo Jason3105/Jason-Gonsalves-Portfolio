@@ -178,7 +178,11 @@ function ProjectCard({ project, onLaunch, onImageClick }) {
             <button
               onClick={(e) => {
                 e.stopPropagation();
-                onLaunch(project);
+                if (project.noEmbed) {
+                  window.open(project.liveUrl, '_blank', 'noopener,noreferrer');
+                } else {
+                  onLaunch(project);
+                }
               }}
               className="showcase-pill group relative flex-1 !bg-[var(--color-text-primary)] dark:!bg-[var(--color-dark-text)] !text-[var(--color-bg)] dark:!text-[var(--color-dark-bg)] !border-transparent hover:-translate-y-[1px] hover:shadow-md transition-all duration-300"
               style={{ marginTop: 0 }}

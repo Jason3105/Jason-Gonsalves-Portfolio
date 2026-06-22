@@ -2,12 +2,10 @@ import { useState, useRef, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import SourceCode from './vault/SourceCode';
 import Blueprint from './vault/Blueprint';
-import ChessGame from './vault/ChessGame';
 
 const sections = [
   { id: 'source', label: 'The Source', component: SourceCode },
   { id: 'blueprint', label: 'The Blueprint', component: Blueprint },
-  { id: 'game', label: 'The Game', component: ChessGame },
 ];
 
 export default function VaultOverlay({ onClose }) {

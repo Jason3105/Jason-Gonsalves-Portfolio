@@ -105,7 +105,7 @@ export default function ContactCard({ onClose }) {
         {/* Profile Header */}
         <div className="contact-card__header">
           <div className="contact-card__avatar-ring">
-            <img src={profile.avatar || "/profile-pic.jpeg"} alt={profile.fullName} className="contact-card__avatar" />
+            <img src={profile.avatar || "/profile.png"} alt={profile.fullName} className="contact-card__avatar" />
           </div>
           <div className="contact-card__info">
             <h3 className="contact-card__name">{profile.fullName}</h3>
@@ -163,21 +163,22 @@ export default function ContactCard({ onClose }) {
               </svg>
             )}
           </button>
-        </div>
 
-        {/* Download Resume */}
-        <a
-          href="/resume.pdf"
-          download
-          className="contact-card__resume-btn"
-        >
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <polyline points="7 10 12 15 17 10" />
-            <line x1="12" y1="15" x2="12" y2="3" />
-          </svg>
-          <span>Download Resume</span>
-        </a>
+          {/* Download Resume Icon */}
+          <a
+            href="/Jason_Gonsalves_Resume.pdf"
+            download
+            className="contact-card__social-btn"
+            aria-label="Download resume"
+            title="Download Resume"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+          </a>
+        </div>
       </motion.div>
     </>
   );
