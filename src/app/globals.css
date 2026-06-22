@@ -50,8 +50,8 @@
   --radius-pill: 9999px;
 
   /* Shadows */
-  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.06);
-  --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04);
+  --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-card-hover: 0 6px 20px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
   --shadow-nav: 0 1px 0 rgba(0, 0, 0, 0.05);
 
   /* Typography */
@@ -92,11 +92,8 @@ body {
   height: 100%;
   overflow: hidden;
   transition: background-color 0.4s ease, color 0.4s ease;
-}
-
-#root {
-  height: 100%;
-  overflow: hidden;
+  background-image: radial-gradient(circle, rgba(0,0,0,0.06) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 
 /* Dark mode */
@@ -104,6 +101,13 @@ body {
 .dark {
   background-color: var(--color-dark-bg);
   color: var(--color-dark-text);
+  background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+#root {
+  height: 100%;
+  overflow: hidden;
 }
 
 /* Selection */
@@ -148,18 +152,35 @@ body {
    COLUMN HEADER TYPOGRAPHY
    ======================================== */
 .column-header {
-  font-family: 'Space Grotesk', system-ui, sans-serif;
-  font-size: 11px;
-  font-weight: 500;
+  font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+  font-size: 10px;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   color: var(--color-text-tertiary);
-  padding: 0 4px;
+  padding: 0 2px;
   margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.column-header::before {
+  content: '//';
+  font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-accent);
+  opacity: 0.5;
+  letter-spacing: -0.04em;
 }
 
 .dark .column-header {
   color: var(--color-dark-text-tertiary);
+}
+
+.dark .column-header::before {
+  opacity: 0.4;
 }
 
 /* About section labels — Mackenzie Child style */
@@ -900,7 +921,8 @@ body {
   font-size: 14px;
   font-weight: 700;
   color: var(--color-text-primary);
-  line-height: 1.3;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
   transition: color 0.2s ease;
 }
 
@@ -920,10 +942,11 @@ body {
 
 /* Journey card subtitle */
 .journey-card-subtitle {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--color-text-secondary);
-  margin-top: 1px;
+  margin-top: 2px;
+  line-height: 1.3;
 }
 
 .dark .journey-card-subtitle {
@@ -1072,6 +1095,28 @@ body {
     0 -8px 40px rgba(0, 0, 0, 0.08),
     0 -2px 12px rgba(0, 0, 0, 0.04),
     0 12px 48px rgba(0, 0, 0, 0.12);
+}
+
+@media (max-width: 1023px) {
+  .sheet-container {
+    position: fixed;
+    inset: 0;
+    border-radius: 0;
+    z-index: 200;
+    justify-content: flex-end;
+  }
+
+  .sheet-top-gap {
+    flex: 1;
+    height: auto;
+    min-height: 48px;
+  }
+
+  .sheet-panel {
+    flex: none;
+    max-height: 85dvh;
+    border-radius: 22px 22px 0 0;
+  }
 }
 
 .dark .sheet-panel {
@@ -1704,6 +1749,372 @@ body {
   overflow-wrap: break-word;
 }
 
+
+/* ========================================
+   ABOUT COLUMN — Developer Profile
+   ======================================== */
+
+/* ── Hero: Avatar + Identity ── */
+.about-hero {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.about-avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.about-avatar-img {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 60%;
+  border: 2px solid var(--color-border);
+  display: block;
+}
+
+.dark .about-avatar-img {
+  border-color: var(--color-dark-border);
+}
+
+.about-avatar-status {
+  position: absolute;
+  bottom: 3px;
+  right: 3px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #10b981;
+  border: 2px solid var(--color-bg-card);
+}
+
+.dark .about-avatar-status {
+  border-color: var(--color-dark-card);
+}
+
+.about-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.about-name {
+  font-size: clamp(18px, 5cqi, 22px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+  line-height: 1.15;
+}
+
+.dark .about-name {
+  color: var(--color-dark-text);
+}
+
+.about-role {
+  font-size: clamp(12px, 3.2cqi, 13px);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  line-height: 1.4;
+}
+
+.dark .about-role {
+  color: var(--color-dark-text-secondary);
+}
+
+.about-location {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+  margin-top: 1px;
+}
+
+.dark .about-location {
+  color: var(--color-dark-text-tertiary);
+}
+
+/* ── Social Links ── */
+.about-socials {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.about-social-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px 5px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-secondary);
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.about-social-btn:hover {
+  background: var(--color-bg-card);
+  border-color: var(--color-border-hover);
+  color: var(--color-text-primary);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.dark .about-social-btn {
+  border-color: var(--color-dark-border);
+  background: var(--color-dark-secondary);
+  color: var(--color-dark-text-secondary);
+}
+
+.dark .about-social-btn:hover {
+  background: var(--color-dark-card-hover);
+  border-color: #525252;
+  color: var(--color-dark-text);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* ── Bio Block ── */
+.about-bio-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 28px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+}
+
+.dark .about-bio-block {
+  background: var(--color-dark-secondary);
+  border-color: var(--color-dark-border);
+}
+
+.about-bio-primary {
+  font-size: clamp(13px, 3.5cqi, 14px);
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--color-text-primary);
+}
+
+.dark .about-bio-primary {
+  color: var(--color-dark-text);
+}
+
+.about-bio-secondary {
+  font-size: clamp(12px, 3.2cqi, 13px);
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.dark .about-bio-secondary {
+  color: var(--color-dark-text-secondary);
+}
+
+/* ── Skills Block ── */
+.about-skills-block {
+  margin-bottom: 24px;
+}
+
+.about-skills-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.about-skill-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.about-skill-category {
+  font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+}
+
+.dark .about-skill-category {
+  color: var(--color-dark-text-tertiary);
+}
+
+.about-skill-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.about-skill-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  background: var(--color-bg-card);
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
+  transition: border-color 0.15s ease;
+}
+
+.about-skill-pill:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.dark .about-skill-pill {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--color-dark-text-secondary);
+  border-color: var(--color-dark-border);
+}
+
+.dark .about-skill-pill:hover {
+  border-color: var(--color-accent-light);
+  color: var(--color-accent-light);
+}
+
+/* ── Education Block ── */
+.about-edu-block {
+  margin-bottom: 16px;
+}
+
+.about-edu-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-secondary);
+}
+
+.dark .about-edu-card {
+  border-color: var(--color-dark-border);
+  background: var(--color-dark-secondary);
+}
+
+.about-edu-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-tertiary);
+}
+
+.dark .about-edu-icon {
+  background: var(--color-dark-card);
+  border-color: var(--color-dark-border);
+  color: var(--color-dark-text-tertiary);
+}
+
+.about-edu-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.about-edu-institution {
+  font-size: clamp(12.5px, 3.3cqi, 13.5px);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  line-height: 1.3;
+}
+
+.dark .about-edu-institution {
+  color: var(--color-dark-text);
+}
+
+.about-edu-degree {
+  font-size: clamp(11.5px, 3cqi, 12.5px);
+  color: var(--color-text-secondary);
+  line-height: 1.3;
+}
+
+.dark .about-edu-degree {
+  color: var(--color-dark-text-secondary);
+}
+
+.about-edu-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+  font-family: 'JetBrains Mono', 'SF Mono', monospace;
+  font-size: 10.5px;
+  color: var(--color-text-tertiary);
+}
+
+.dark .about-edu-meta {
+  color: var(--color-dark-text-tertiary);
+}
+
+.about-edu-sep {
+  opacity: 0.4;
+}
+
+@media (max-width: 600px) {
+  .about-role {
+    font-size: 14px;
+  }
+
+  .about-location {
+    font-size: 12px;
+  }
+
+  .about-social-btn {
+    font-size: 13px;
+  }
+
+  .about-bio-primary {
+    font-size: 15px;
+  }
+
+  .about-bio-secondary {
+    font-size: 14px;
+  }
+
+  .about-section-label,
+  .about-skill-category {
+    font-size: 11px !important;
+  }
+
+  .about-skill-pill {
+    font-size: 12px;
+  }
+
+  .about-edu-institution {
+    font-size: 14px;
+  }
+
+  .about-edu-degree {
+    font-size: 13px;
+  }
+
+  .about-edu-meta {
+    font-size: 11.5px;
+  }
+}
 
 /* ========================================
    TERMINAL CARDS — On My Radar
